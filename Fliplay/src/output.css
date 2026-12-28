@@ -213,6 +213,9 @@
   .relative {
     position: relative;
   }
+  .static {
+    position: static;
+  }
   .-top-10 {
     top: calc(var(--spacing) * -10);
   }
@@ -687,6 +690,12 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .underline-offset-4 {
+    text-underline-offset: 4px;
+  }
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -751,6 +760,13 @@
     &:hover {
       @media (hover: hover) {
         color: var(--color-brand);
+      }
+    }
+  }
+  .hover\:text-brand-hover {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-brand-hover);
       }
     }
   }

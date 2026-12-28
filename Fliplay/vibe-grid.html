@@ -141,9 +141,14 @@
                 }
 
                 const json = await response.json();
+                const films = Array.isArray(json) ? json : json.data;
+
+                if (!Array.isArray(films)) {
+                    throw new Error("Format respons API tidak sesuai.");
+                }
 
                 // Array Method: map() — ambil hanya field yang dibutuhkan dari Ghibli API
-                semuaData = json.data.map(film => ({
+                semuaData = films.map(film => ({
                     id: film.id,
                     judul: film.title,
                     poster: film.image || "https://via.placeholder.com/300x450?text=No+Image",
